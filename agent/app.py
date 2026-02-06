@@ -31,6 +31,9 @@ async def main():
     fetch_mcp_client = await MCPClient.create("https://remote.mcpservers.org/fetch/mcp")
     await _collect_tools(fetch_mcp_client, tools, tool_name_client_map)
 
+    expenses_mcp_client = await MCPClient.create("http://localhost:8007/mcp")
+    await _collect_tools(expenses_mcp_client, tools, tool_name_client_map)
+    
     dial_client = DialClient(
         api_key=os.getenv("DIAL_API_KEY"),
         endpoint="https://ai-proxy.lab.epam.com",
